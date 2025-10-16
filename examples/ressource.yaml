@@ -1,0 +1,5 @@
+schema: https://schemas.example.com/ressource
+examples:
+  - nom: Doe
+    prenom: John
+    adresse: https://schemas.example.com/adresse#0

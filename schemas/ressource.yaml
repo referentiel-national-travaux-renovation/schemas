@@ -1,0 +1,15 @@
+$id: https://schemas.example.com/ressource
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Schéma de test
+type: object
+properties:
+  nom:
+    type: string
+  prenom:
+    type: string
+  adresse:
+    $ref: /adresse
+required:
+  - nom
+  - prenom
+  - adresse

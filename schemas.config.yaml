@@ -1,0 +1,7 @@
+uri: https://schemas.example.com/
+source: schemas # Emplacement des schémas source
+examples: examples # Emplacement des exemples de données
+bundle: # Liste des schémas à compiler
+  - $id: https://schemas.example.com/ressource
+    formats: [json, yaml]
+    target: ressource
