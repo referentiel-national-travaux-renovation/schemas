@@ -1,0 +1,20 @@
+$id: https://schemas.rnt.com/geste/protection
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Protection solaire
+type: object
+properties:
+  type:
+    title: Type de protection solaire
+    type: string
+    enum:
+      - fermeture-isolante
+      - protection-solaire-façades
+      - protection-solaire-ouvrants
+      - protection-solaire-toiture
+  surface_utile:
+    title: Surface protégée en m²
+    type: number
+    minimumExclusive: 0
+required:
+  - type
+  - surface_utile

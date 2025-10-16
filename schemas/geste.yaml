@@ -1,0 +1,131 @@
+$id: https://schemas.rnt.com/geste
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Geste de travaux
+type: object
+properties:
+  id:
+    title: Identifiant unique
+    type: string
+    format: uuid
+    readOnly: true
+  statut:
+    title: Statut
+    type: string
+    enum: [engage, realise, abandonne]
+  date_engagement:
+    title: Date d'engagement des travaux
+    type: string
+    format: date
+  date_realisation:
+    title: Date de réalisation des travaux
+    type: [string, "null"]
+    format: date
+    default: null
+  type:
+    title: Type de geste
+    type: string
+  adresse:
+    $ref: "#/$defs/adresse"
+  batiment:
+    $ref: "#/$defs/batiment"
+required:
+  - statut
+  - date_engagement
+  - date_realisation
+  - type
+  - adresse
+  - batiment
+$defs:
+  adresse:
+    title: Adresse des travaux
+    type: object
+    properties:
+      ban_id:
+        title: Identifiant depuis la Base Adresse Nationale (BAN)
+        description: Clé d'interopérabilité telle que définie dans la spécification du format d'échange BAL
+        type: [string, "null"]
+        default: null
+      nom:
+        title: Numéro éventuel et nom de voie ou lieu dit
+        type: string
+      code_postal:
+        title: Code postal de la commune
+        type: string
+      code_insee:
+        title: Code INSEE de la commune
+        type: string
+      commune:
+        title: Nom officiel de la commune
+        type: string
+    required:
+      - ban_id
+      - nom
+      - code_postal
+      - code_insee
+      - commune
+  batiment:
+    title: Bâtiment
+    type: object
+    properties:
+      type:
+        title: Type de bâtiment
+        type: string
+        enum: [maison, immeuble]
+      logements:
+        title: Nombre de logements
+        type: integer
+        minimum: 1
+      surface_habitable:
+        title: Surface habitable en m²
+        type: number
+        minimumExclusive: 0
+      rnb_id:
+        title: Identifiant du bâtiment dans le Référentiel National des Bâtiments (RNB)
+        type: [string, "null"]
+        default: null
+    required:
+      - type
+      - logements
+      - surface_habitable
+      - rnb_id
+allOf:
+  - oneOf:
+      - title: Geste engagé
+        type: object
+        properties:
+          statut:
+            const: engage
+          date_realisation:
+            const: null
+        required:
+          - statut
+          - date_realisation
+      - title: Geste réalisé
+        type: object
+        properties:
+          statut:
+            const: realise
+          date_realisation:
+            type: string
+            format: date
+        required:
+          - statut
+          - date_realisation
+      - title: Geste abandonné
+        type: object
+        properties:
+          statut:
+            const: abandonne
+          date_realisation:
+            const: null
+        required:
+          - statut
+  - oneOf:
+      - $ref: /geste/isolation
+      - $ref: /geste/menuiserie
+      - $ref: /geste/protection
+      - $ref: /geste/chauffage-ecs
+      - $ref: /geste/refroidissement
+      - $ref: /geste/ventilation
+      - $ref: /geste/reseau
+      - $ref: /geste/regulation

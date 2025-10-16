@@ -1,0 +1,122 @@
+$id: https://schemas.rnt.com/geste/chauffage-ecs
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Chauffage et eau chaude sanitaire
+type: object
+properties:
+  type:
+    title: Type de système de chauffage et/ou d'eau chaude sanitaire
+    type: string
+    enum:
+      - chaudiere-biomasse
+      - chauffe-bain
+      - chauffe-eau-solaire
+      - chauffe-eau-thermodynamique
+      - plancher-chauffant-basse-temperature
+      - radiateur-electrique
+      - radiateur-basse-temperature
+      - poele-insert
+      - pompe-chaleur-air-air
+      - pompe-chaleur-air-eau
+      - pompe-chaleur-eau-eau
+      - pompe-chaleur-hybride
+      - pompe-chaleur-geothermique
+      - reseau-chaleur
+      - systeme-solaire-combine
+      - systeme-solaire-hybride
+  surface_utile:
+    title: Surface chauffée en m²
+    type: number
+    minimumExclusive: 0
+required:
+  - type
+  - surface_utile
+oneOf:
+  - title: Chaudière combustible
+    type: object
+    properties:
+      type:
+        enum:
+          - chaudiere-biomasse
+          - chauffe-bain
+          - poele-insert
+      puissance:
+        title: Puissance installée en kW
+        type: number
+        minimumExclusive: 0
+      etas:
+        title: Coefficient d'efficacité énergétique saisonnière
+        description: Coefficient d'efficacité énergétique saisonnière de l'élément installé exprimé en %
+        type: number
+        minimumExclusive: 0
+        maximum: 200
+    required:
+      - type
+      - puissance
+      - etas
+  - title: Pompe à chaleur
+    type: object
+    properties:
+      type:
+        enum:
+          - pompe-chaleur-air-air
+          - pompe-chaleur-air-eau
+          - pompe-chaleur-eau-eau
+          - pompe-chaleur-hybride
+          - pompe-chaleur-geothermique
+      puissance:
+        title: Puissance installée en kW
+        type: number
+        minimumExclusive: 0
+      scop:
+        title: Coefficient de performance énergétique saisonnier
+        type: number
+        minimumExclusive: 0
+    required:
+      - type
+      - puissance
+      - scop
+  - title: Chauffe-eau thermodynamique
+    type: object
+    properties:
+      type:
+        const: chauffe-eau-thermodynamique
+      puissance:
+        title: Puissance installée en kW
+        type: number
+        minimumExclusive: 0
+      cop:
+        title: Coefficient de performance énergétique
+        type: number
+        minimumExclusive: 0
+    required:
+      - type
+      - puissance
+      - cop
+  - title: Solaire thermique
+    type: object
+    properties:
+      type:
+        enum:
+          - systeme-solaire-combine
+          - systeme-solaire-hybride
+      surface_capteurs:
+        title: Surface des capteurs solaires en m²
+        type: number
+        minimumExclusive: 0
+    required:
+      - type
+      - surface_capteurs
+  - title: Radiateur / Emetteur
+    type: object
+    properties:
+      type:
+        enum:
+          - radiateur-electrique
+          - radiateur-basse-temperature
+      quantite:
+        title: Quantité de radiateurs installés
+        type: integer
+        minimumExclusive: 0
+    required:
+      - type
+      - quantite

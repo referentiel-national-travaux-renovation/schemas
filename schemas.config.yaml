@@ -1,7 +1,7 @@
-uri: https://schemas.example.com/
+uri: https://schemas.rnt.com/
 source: schemas # Emplacement des schémas source
 examples: examples # Emplacement des exemples de données
 bundle: # Liste des schémas à compiler
-  - $id: https://schemas.example.com/ressource
+  - $id: https://schemas.rnt.com/geste
     formats: [json, yaml]
-    target: ressource
+    target: dist/geste

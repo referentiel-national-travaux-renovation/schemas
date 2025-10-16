@@ -1,0 +1,615 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.rnt.com/geste",
+  "title": "Geste de travaux",
+  "type": "object",
+  "properties": {
+    "id": {
+      "title": "Identifiant unique",
+      "type": "string",
+      "format": "uuid",
+      "readOnly": true
+    },
+    "statut": {
+      "title": "Statut",
+      "type": "string",
+      "enum": [
+        "engage",
+        "realise",
+        "abandonne"
+      ]
+    },
+    "date_engagement": {
+      "title": "Date d'engagement des travaux",
+      "type": "string",
+      "format": "date"
+    },
+    "date_realisation": {
+      "title": "Date de réalisation des travaux",
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "default": null
+    },
+    "type": {
+      "title": "Type de geste",
+      "type": "string"
+    },
+    "adresse": {
+      "$ref": "#/$defs/adresse"
+    },
+    "batiment": {
+      "$ref": "#/$defs/batiment"
+    }
+  },
+  "required": [
+    "statut",
+    "date_engagement",
+    "date_realisation",
+    "type",
+    "adresse",
+    "batiment"
+  ],
+  "$defs": {
+    "adresse": {
+      "title": "Adresse des travaux",
+      "type": "object",
+      "properties": {
+        "ban_id": {
+          "title": "Identifiant depuis la Base Adresse Nationale (BAN)",
+          "description": "Clé d'interopérabilité telle que définie dans la spécification du format d'échange BAL",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "nom": {
+          "title": "Numéro éventuel et nom de voie ou lieu dit",
+          "type": "string"
+        },
+        "code_postal": {
+          "title": "Code postal de la commune",
+          "type": "string"
+        },
+        "code_insee": {
+          "title": "Code INSEE de la commune",
+          "type": "string"
+        },
+        "commune": {
+          "title": "Nom officiel de la commune",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ban_id",
+        "nom",
+        "code_postal",
+        "code_insee",
+        "commune"
+      ]
+    },
+    "batiment": {
+      "title": "Bâtiment",
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type de bâtiment",
+          "type": "string",
+          "enum": [
+            "maison",
+            "immeuble"
+          ]
+        },
+        "logements": {
+          "title": "Nombre de logements",
+          "type": "integer",
+          "minimum": 1
+        },
+        "surface_habitable": {
+          "title": "Surface habitable en m²",
+          "type": "number",
+          "minimumExclusive": 0
+        },
+        "rnb_id": {
+          "title": "Identifiant du bâtiment dans le Référentiel National des Bâtiments (RNB)",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "type",
+        "logements",
+        "surface_habitable",
+        "rnb_id"
+      ]
+    },
+    "https://schemas.rnt.com/geste/isolation": {
+      "$id": "https://schemas.rnt.com/geste/isolation",
+      "title": "Isolation des murs",
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type d'isolation",
+          "type": "string",
+          "enum": [
+            "isolation-planchers-combles-perdus",
+            "isolation-rampants-toiture-exterieur",
+            "isolation-rampants-toiture-interieur",
+            "isolation-toiture-terrasse-exterieur",
+            "isolation-murs-exterieur",
+            "isolation-murs-interieur",
+            "isolation-plancher-exterieur",
+            "isolation-plancher-interieur"
+          ]
+        },
+        "surface": {
+          "title": "Surface isolée en m²",
+          "type": "number",
+          "minimumExclusive": 0
+        },
+        "epaisseur": {
+          "title": "Epaisseur de l'isolant en mm",
+          "description": "Dans le cas d'une isolation multi-couches, prendre l'épaisseur totale.",
+          "type": "number",
+          "minimumExclusive": 0
+        },
+        "resistance_thermique": {
+          "title": "Résistance thermique de l'isolant en m².K/W",
+          "description": "Dans le cas d'une isolation multi-couches, prendre la résistance thermique totale.",
+          "type": "number",
+          "minimumExclusive": 0
+        }
+      },
+      "required": [
+        "type",
+        "surface",
+        "epaisseur",
+        "resistance_thermique"
+      ]
+    },
+    "https://schemas.rnt.com/geste/menuiserie": {
+      "$id": "https://schemas.rnt.com/geste/menuiserie",
+      "title": "Menuiserie",
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type de menuiserie",
+          "type": "string",
+          "enum": [
+            "fenetre-porte-fenetres",
+            "fenetre-toit",
+            "porte"
+          ]
+        },
+        "quantite": {
+          "title": "Quantité de menuiseries installées",
+          "description": "Les menuiseries peuvent être regroupées par caractéristiques identiques.",
+          "type": "integer",
+          "minimumExclusive": 0
+        },
+        "coefficient_surfacique": {
+          "title": "Coefficient de transmission surfacique en W/m².K",
+          "type": "number",
+          "minimumExclusive": 0
+        }
+      },
+      "required": [
+        "type",
+        "quantite",
+        "coefficient_surfacique"
+      ]
+    },
+    "https://schemas.rnt.com/geste/protection": {
+      "$id": "https://schemas.rnt.com/geste/protection",
+      "title": "Protection solaire",
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type de protection solaire",
+          "type": "string",
+          "enum": [
+            "fermeture-isolante",
+            "protection-solaire-façades",
+            "protection-solaire-ouvrants",
+            "protection-solaire-toiture"
+          ]
+        },
+        "surface_utile": {
+          "title": "Surface protégée en m²",
+          "type": "number",
+          "minimumExclusive": 0
+        }
+      },
+      "required": [
+        "type",
+        "surface_utile"
+      ]
+    },
+    "https://schemas.rnt.com/geste/chauffage-ecs": {
+      "$id": "https://schemas.rnt.com/geste/chauffage-ecs",
+      "title": "Chauffage et eau chaude sanitaire",
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type de système de chauffage et/ou d'eau chaude sanitaire",
+          "type": "string",
+          "enum": [
+            "chaudiere-biomasse",
+            "chauffe-bain",
+            "chauffe-eau-solaire",
+            "chauffe-eau-thermodynamique",
+            "plancher-chauffant-basse-temperature",
+            "radiateur-electrique",
+            "radiateur-basse-temperature",
+            "poele-insert",
+            "pompe-chaleur-air-air",
+            "pompe-chaleur-air-eau",
+            "pompe-chaleur-eau-eau",
+            "pompe-chaleur-hybride",
+            "pompe-chaleur-geothermique",
+            "reseau-chaleur",
+            "systeme-solaire-combine",
+            "systeme-solaire-hybride"
+          ]
+        },
+        "surface_utile": {
+          "title": "Surface chauffée en m²",
+          "type": "number",
+          "minimumExclusive": 0
+        }
+      },
+      "required": [
+        "type",
+        "surface_utile"
+      ],
+      "oneOf": [
+        {
+          "title": "Chaudière combustible",
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "chaudiere-biomasse",
+                "chauffe-bain",
+                "poele-insert"
+              ]
+            },
+            "puissance": {
+              "title": "Puissance installée en kW",
+              "type": "number",
+              "minimumExclusive": 0
+            },
+            "etas": {
+              "title": "Coefficient d'efficacité énergétique saisonnière",
+              "description": "Coefficient d'efficacité énergétique saisonnière de l'élément installé exprimé en %",
+              "type": "number",
+              "minimumExclusive": 0,
+              "maximum": 200
+            }
+          },
+          "required": [
+            "type",
+            "puissance",
+            "etas"
+          ]
+        },
+        {
+          "title": "Pompe à chaleur",
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "pompe-chaleur-air-air",
+                "pompe-chaleur-air-eau",
+                "pompe-chaleur-eau-eau",
+                "pompe-chaleur-hybride",
+                "pompe-chaleur-geothermique"
+              ]
+            },
+            "puissance": {
+              "title": "Puissance installée en kW",
+              "type": "number",
+              "minimumExclusive": 0
+            },
+            "scop": {
+              "title": "Coefficient de performance énergétique saisonnier",
+              "type": "number",
+              "minimumExclusive": 0
+            }
+          },
+          "required": [
+            "type",
+            "puissance",
+            "scop"
+          ]
+        },
+        {
+          "title": "Chauffe-eau thermodynamique",
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "chauffe-eau-thermodynamique"
+            },
+            "puissance": {
+              "title": "Puissance installée en kW",
+              "type": "number",
+              "minimumExclusive": 0
+            },
+            "cop": {
+              "title": "Coefficient de performance énergétique",
+              "type": "number",
+              "minimumExclusive": 0
+            }
+          },
+          "required": [
+            "type",
+            "puissance",
+            "cop"
+          ]
+        },
+        {
+          "title": "Solaire thermique",
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "systeme-solaire-combine",
+                "systeme-solaire-hybride"
+              ]
+            },
+            "surface_capteurs": {
+              "title": "Surface des capteurs solaires en m²",
+              "type": "number",
+              "minimumExclusive": 0
+            }
+          },
+          "required": [
+            "type",
+            "surface_capteurs"
+          ]
+        },
+        {
+          "title": "Radiateur / Emetteur",
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "radiateur-electrique",
+                "radiateur-basse-temperature"
+              ]
+            },
+            "quantite": {
+              "title": "Quantité de radiateurs installés",
+              "type": "integer",
+              "minimumExclusive": 0
+            }
+          },
+          "required": [
+            "type",
+            "quantite"
+          ]
+        }
+      ]
+    },
+    "https://schemas.rnt.com/geste/refroidissement": {
+      "$id": "https://schemas.rnt.com/geste/refroidissement",
+      "title": "Refroidissement",
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type de système de refroidissement",
+          "type": "string",
+          "enum": [
+            "climatiseur",
+            "brasseur-air",
+            "reseau-froid"
+          ]
+        },
+        "surface_utile": {
+          "title": "Surface refroidie en m²",
+          "type": "number",
+          "minimumExclusive": 0
+        }
+      },
+      "required": [
+        "type",
+        "surface_utile"
+      ],
+      "oneOf": [
+        {
+          "title": "Climatiseur",
+          "properties": {
+            "type": {
+              "const": "climatiseur"
+            },
+            "puissance": {
+              "title": "Puissance frigorifique en kW",
+              "type": "number",
+              "minimumExclusive": 0
+            }
+          },
+          "required": [
+            "type",
+            "puissance"
+          ]
+        },
+        {
+          "title": "Autres",
+          "properties": {
+            "type": {
+              "enum": [
+                "brasseur-air",
+                "reseau-froid"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      ]
+    },
+    "https://schemas.rnt.com/geste/ventilation": {
+      "$id": "https://schemas.rnt.com/geste/ventilation",
+      "title": "Ventilation",
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type de système de ventilation",
+          "type": "string",
+          "enum": [
+            "vmc-simple-flux",
+            "vmc-double-flux"
+          ]
+        },
+        "surface_utile": {
+          "title": "Surface ventilée en m²",
+          "type": "number",
+          "minimumExclusive": 0
+        },
+        "puissance": {
+          "title": "Puissance installée en W",
+          "type": "number",
+          "minimumExclusive": 0
+        }
+      },
+      "required": [
+        "type",
+        "surface_utile",
+        "puissance"
+      ]
+    },
+    "https://schemas.rnt.com/geste/reseau": {
+      "$id": "https://schemas.rnt.com/geste/reseau",
+      "title": "Réseau",
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type de travaux",
+          "type": "string",
+          "enum": [
+            "conduit-evacuation-produits-combustion",
+            "isolation-reseau-chauffage",
+            "isolation-reseau-eau-chaude-sanitaire",
+            "isolation-point-singulier-reseau",
+            "optimiseur-relance",
+            "recuperateur-chaleur-condensation",
+            "systeme-variation-electronique-vitesse-sur-une-pompe"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "https://schemas.rnt.com/geste/regulation": {
+      "$id": "https://schemas.rnt.com/geste/regulation",
+      "title": "Régulation",
+      "type": "object",
+      "properties": {
+        "type": {
+          "title": "Type de travaux",
+          "type": "string",
+          "enum": [
+            "regulation-sonde-temperature-exterieure",
+            "robinet-thermostatique",
+            "systeme-comptage-energie-chauffage",
+            "systeme-regulation-programmation-intermittence",
+            "systeme-regulation-consommation-chauffe-eau-electrique"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "title": "Geste engagé",
+          "type": "object",
+          "properties": {
+            "statut": {
+              "const": "engage"
+            },
+            "date_realisation": {
+              "const": null
+            }
+          },
+          "required": [
+            "statut",
+            "date_realisation"
+          ]
+        },
+        {
+          "title": "Geste réalisé",
+          "type": "object",
+          "properties": {
+            "statut": {
+              "const": "realise"
+            },
+            "date_realisation": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "required": [
+            "statut",
+            "date_realisation"
+          ]
+        },
+        {
+          "title": "Geste abandonné",
+          "type": "object",
+          "properties": {
+            "statut": {
+              "const": "abandonne"
+            },
+            "date_realisation": {
+              "const": null
+            }
+          },
+          "required": [
+            "statut"
+          ]
+        }
+      ]
+    },
+    {
+      "oneOf": [
+        {
+          "$ref": "/geste/isolation"
+        },
+        {
+          "$ref": "/geste/menuiserie"
+        },
+        {
+          "$ref": "/geste/protection"
+        },
+        {
+          "$ref": "/geste/chauffage-ecs"
+        },
+        {
+          "$ref": "/geste/refroidissement"
+        },
+        {
+          "$ref": "/geste/ventilation"
+        },
+        {
+          "$ref": "/geste/reseau"
+        },
+        {
+          "$ref": "/geste/regulation"
+        }
+      ]
+    }
+  ]
+}

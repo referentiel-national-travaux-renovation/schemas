@@ -1,0 +1,25 @@
+$id: https://schemas.rnt.com/geste/menuiserie
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Menuiserie
+type: object
+properties:
+  type:
+    title: Type de menuiserie
+    type: string
+    enum:
+      - fenetre-porte-fenetres
+      - fenetre-toit
+      - porte
+  quantite:
+    title: Quantité de menuiseries installées
+    description: Les menuiseries peuvent être regroupées par caractéristiques identiques.
+    type: integer
+    minimumExclusive: 0
+  coefficient_surfacique:
+    title: Coefficient de transmission surfacique en W/m².K
+    type: number
+    minimumExclusive: 0
+required:
+  - type
+  - quantite
+  - coefficient_surfacique

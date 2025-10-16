@@ -1,0 +1,49 @@
+﻿path;value;label
+/geste/ventilation/type;vmc-simple-flux;Ventilation Mécanique Centralisée simple flux
+/geste/ventilation/type;vmc-double-flux;Ventilation Mécanique Centralisée double flux
+/geste/isolation/type;isolation-planchers-combles-perdus;Isolation thermique des combles perdus
+/geste/isolation/type;isolation-rampants-toiture-exterieur;Isolation thermique des rampants de toiture par l'extérieur
+/geste/isolation/type;isolation-rampants-toiture-interieur;Isolation thermique des rampants de toiture par l'intérieur
+/geste/isolation/type;isolation-toiture-terrasse-exterieur;Isolation thermique des toiture de terrasse par l'extérieur
+/geste/isolation/type;isolation-murs-exterieur;Isolation thermique des murss bas par l'eitérieur
+/geste/isolation/type;isolation-murs-interieur;Isolation thermique des murss bas par l'iitérieur
+/geste/isolation/type;isolation-plancher-exterieur;Isolation thermique des planchers bas par l'extérieur
+/geste/isolation/type;isolation-plancher-interieur;Isolation thermique des planchers bas par l'intérieur
+/geste/menuiserie/type;fenetre-porte-fenetres;Fenêtre et porte-fenêtre
+/geste/menuiserie/type;fenetre-toit;Fenêtre de toit
+/geste/menuiserie/type;porte;Porte
+/geste/protection/type;fermeture-isolante;Fermeture isolante
+/geste/protection/type;protection-solaire-façades;Protection solaire des façades
+/geste/protection/type;protection-solaire-ouvrants;Protection solaire des ouvrants
+/geste/protection/type;protection-solaire-toiture;Protection solaire des toitures
+/geste/refroidissement/type;climatiseur;Climatiseur
+/geste/refroidissement/type;brasseur-air;Brasseur d'air
+/geste/refroidissement/type;reseau-froid;Raccordement à un réseau de froid
+/geste/chauffage-ecs/type;chaudiere-biomasse;Chaudière biomasse
+/geste/chauffage-ecs/type;chauffe-bain;Chauffe bain
+/geste/chauffage-ecs/type;chauffe-eau-solaire;Chauffe eau solaire
+/geste/chauffage-ecs/type;chauffe-eau-thermodynamique;Chauffe eau thermodynamique
+/geste/chauffage-ecs/type;radiateur-electrique;Radiateur électrique
+/geste/chauffage-ecs/type;plancher-chauffant-basse-temperature;Plancher chauffant basse température
+/geste/chauffage-ecs/type;radiateur-basse-temperature;Radiateur basse température
+/geste/chauffage-ecs/type;poele-insert;Poêle ou insert
+/geste/chauffage-ecs/type;pompe-chaleur-air-air;Pompe à chaleur air-air
+/geste/chauffage-ecs/type;pompe-chaleur-air-eau;Pompe à chaleur air-eau-air
+/geste/chauffage-ecs/type;pompe-chaleur-eau-eau;Pompe à chaleur eau-eau
+/geste/chauffage-ecs/type;pompe-chaleur-hybride;Pompe chaleur hybride
+/geste/chauffage-ecs/type;pompe-chaleur-geothermique;Pompe à chaleur geothermique
+/geste/chauffage-ecs/type;reseau-chaleur;Raccordement à un réseau de chaleur
+/geste/chauffage-ecs/type;systeme-solaire-combine;Systeme solaire combiné
+/geste/chauffage-ecs/type;systeme-solaire-hybride;Systeme solaire hybride
+/geste/regulation/type;regulation-sonde-temperature-exterieure;Régulation par sonde sur température extérieur
+/geste/regulation/type;robinet-thermostatique;Robinet thermostatique
+/geste/regulation/type;systeme-comptage-energie-chauffage;Systeme de comptage des consommations de chauffage
+/geste/regulation/type;systeme-regulation-programmation-intermittence;Système de régulation par programmation d'intermittence
+/geste/regulation/type;systeme-regulation-consommation-chauffe-eau-electrique;Système de régulation des consommations d'un chauffe-eau électrique
+/geste/reseau/type;conduit-evacuation-produits-combustion;Conduit d'évacuation des produits de combustion
+/geste/reseau/type;isolation-reseau-chauffage;Isolation d'un réseau de chauffage
+/geste/reseau/type;isolation-reseau-eau-chaude-sanitaire;Isolation d'un réseau d'eau chaude sanitaire
+/geste/reseau/type;isolation-point-singulier-reseau;Isolation d'un point singulier de réseau
+/geste/reseau/type;optimiseur-relance;Optimiseur de relance pour chauffage collectif
+/geste/reseau/type;recuperateur-chaleur-condensation;Récupérateur de chaleur à condensation
+/geste/reseau/type;systeme-variation-electronique-vitesse-sur-une-pompe;Système de variation électronique de vitesse sur pompe

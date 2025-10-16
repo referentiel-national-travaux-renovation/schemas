@@ -1,0 +1,39 @@
+$id: https://schemas.rnt.com/geste/refroidissement
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Refroidissement
+type: object
+properties:
+  type:
+    title: Type de système de refroidissement
+    type: string
+    enum:
+      - climatiseur
+      - brasseur-air
+      - reseau-froid
+  surface_utile:
+    title: Surface refroidie en m²
+    type: number
+    minimumExclusive: 0
+required:
+  - type
+  - surface_utile
+oneOf:
+  - title: Climatiseur
+    properties:
+      type:
+        const: climatiseur
+      puissance:
+        title: Puissance frigorifique en kW
+        type: number
+        minimumExclusive: 0
+    required:
+      - type
+      - puissance
+  - title: Autres
+    properties:
+      type:
+        enum:
+          - brasseur-air
+          - reseau-froid
+    required:
+      - type

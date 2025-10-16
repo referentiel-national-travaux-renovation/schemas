@@ -1,0 +1,18 @@
+$id: https://schemas.rnt.com/geste/reseau
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Réseau
+type: object
+properties:
+  type:
+    title: Type de travaux
+    type: string
+    enum:
+      - conduit-evacuation-produits-combustion
+      - isolation-reseau-chauffage
+      - isolation-reseau-eau-chaude-sanitaire
+      - isolation-point-singulier-reseau
+      - optimiseur-relance
+      - recuperateur-chaleur-condensation
+      - systeme-variation-electronique-vitesse-sur-une-pompe
+required:
+  - type

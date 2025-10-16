@@ -1,0 +1,23 @@
+$id: https://schemas.rnt.com/geste/ventilation
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Ventilation
+type: object
+properties:
+  type:
+    title: Type de système de ventilation
+    type: string
+    enum:
+      - vmc-simple-flux
+      - vmc-double-flux
+  surface_utile:
+    title: Surface ventilée en m²
+    type: number
+    minimumExclusive: 0
+  puissance:
+    title: Puissance installée en W
+    type: number
+    minimumExclusive: 0
+required:
+  - type
+  - surface_utile
+  - puissance

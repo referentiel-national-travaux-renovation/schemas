@@ -1,0 +1,34 @@
+schema: https://schemas.rnt.com/geste/isolation
+examples:
+  - type: isolation-planchers-combles-perdus
+    surface: 100
+    epaisseur: 300
+    resistance_thermique: 7.5
+  - type: isolation-rampants-toiture-exterieur
+    surface: 100
+    epaisseur: 300
+    resistance_thermique: 7.5
+  - type: isolation-rampants-toiture-interieur
+    surface: 100
+    epaisseur: 300
+    resistance_thermique: 7.5
+  - type: isolation-toiture-terrasse-exterieur
+    surface: 100
+    epaisseur: 300
+    resistance_thermique: 7.5
+  - type: isolation-murs-exterieur
+    surface: 100
+    epaisseur: 300
+    resistance_thermique: 7.5
+  - type: isolation-murs-interieur
+    surface: 100
+    epaisseur: 300
+    resistance_thermique: 7.5
+  - type: isolation-plancher-exterieur
+    surface: 100
+    epaisseur: 300
+    resistance_thermique: 7.5
+  - type: isolation-plancher-interieur
+    surface: 100
+    epaisseur: 300
+    resistance_thermique: 7.5

@@ -1,0 +1,36 @@
+$id: https://schemas.rnt.com/geste/isolation
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Isolation des murs
+type: object
+properties:
+  type:
+    title: Type d'isolation
+    type: string
+    enum:
+      - isolation-planchers-combles-perdus
+      - isolation-rampants-toiture-exterieur
+      - isolation-rampants-toiture-interieur
+      - isolation-toiture-terrasse-exterieur
+      - isolation-murs-exterieur
+      - isolation-murs-interieur
+      - isolation-plancher-exterieur
+      - isolation-plancher-interieur
+  surface:
+    title: Surface isolée en m²
+    type: number
+    minimumExclusive: 0
+  epaisseur:
+    title: Epaisseur de l'isolant en mm
+    description: Dans le cas d'une isolation multi-couches, prendre l'épaisseur totale.
+    type: number
+    minimumExclusive: 0
+  resistance_thermique:
+    title: Résistance thermique de l'isolant en m².K/W
+    description: Dans le cas d'une isolation multi-couches, prendre la résistance thermique totale.
+    type: number
+    minimumExclusive: 0
+required:
+  - type
+  - surface
+  - epaisseur
+  - resistance_thermique

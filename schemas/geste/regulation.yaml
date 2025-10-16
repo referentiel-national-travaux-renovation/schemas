@@ -1,0 +1,16 @@
+$id: https://schemas.rnt.com/geste/regulation
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Régulation
+type: object
+properties:
+  type:
+    title: Type de travaux
+    type: string
+    enum:
+      - regulation-sonde-temperature-exterieure
+      - robinet-thermostatique
+      - systeme-comptage-energie-chauffage
+      - systeme-regulation-programmation-intermittence
+      - systeme-regulation-consommation-chauffe-eau-electrique
+required:
+  - type

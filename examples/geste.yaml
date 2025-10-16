@@ -1,0 +1,20 @@
+schema: https://schemas.rnt.com/geste
+examples:
+  - date_engagement: "2026-01-01"
+    date_realisation: "2026-02-01"
+    statut: realise
+    type: isolation-planchers-combles-perdus
+    surface: 100
+    epaisseur: 300
+    resistance_thermique: 7.5
+    adresse:
+      ban_id: null
+      nom: 1 rue de la Paix
+      code_postal: "75000"
+      code_insee: "75000"
+      commune: Paris
+    batiment:
+      rnb_id: null
+      type: maison
+      surface_habitable: 100
+      logements: 1
